@@ -1,0 +1,272 @@
+# 📄 PRD – Aplikasi Android **TheTrader**
+
+## 1. Overview Produk
+
+**TheTrader** adalah aplikasi Android berbasis Flutter yang berfungsi sebagai **platform edukasi trading**. User wajib membuat akun. Setelah login, hanya user **Premium / Approved Admin** yang dapat mengakses **materi pembelajaran & video kelas**.
+
+Aplikasi ini dirancang **scalable, secure, dan siap komersial**, dengan kemungkinan pengembangan ke iOS & Web di fase berikutnya.
+
+---
+
+## 2. Tujuan Produk
+
+* Menyediakan platform edukasi trading terpusat
+* Mengontrol akses konten (Free vs Premium)
+* Memudahkan admin mengelola user & konten
+* Menjadi fondasi ekosistem TheTrader (kelas, signal, tools)
+
+---
+
+## 3. Target User
+
+* Trader pemula hingga intermediate
+* Member komunitas TheTrader
+* User Android (fase awal)
+
+---
+
+## 4. Platform
+
+* 📱 **Android only (Phase 1)**
+* 🔜 iOS & Web (Phase berikutnya)
+
+---
+
+## 5. User Flow
+
+### 5.1 User Journey
+
+1. User install aplikasi
+2. User Register akun
+3. User Login
+4. Status akun:
+
+   * **Free** → Akses terbatas / locked content
+   * **Premium / Approved** → Full akses materi & video
+5. User menonton materi / video kelas
+6. Logout
+
+---
+
+## 6. Fitur Utama (Core Features)
+
+### 6.1 Authentication
+
+* Register (Email + Password)
+* Login
+* Logout
+* Forgot Password
+* Email Verification (opsional tapi recommended)
+
+---
+
+### 6.2 User Role & Status
+
+| Role         | Akses                           |
+| ------------ | ------------------------------- |
+| Free User    | Tidak bisa lihat materi premium |
+| Premium User | Bisa akses semua materi & video |
+| Admin        | Manage user & konten            |
+
+Status user:
+
+* `pending`
+* `approved`
+* `premium`
+* `banned`
+
+---
+
+### 6.3 Dashboard
+
+* Welcome message
+* Status akun (Free / Premium)
+* CTA upgrade / menunggu approval
+* List kategori materi
+
+---
+
+### 6.4 Materi Edukasi
+
+* List materi (Text / PDF)
+* Kategori materi:
+
+  * Basic Trading
+  * Technical Analysis
+  * Risk Management
+  * Strategy
+
+🔒 **Locked untuk non-premium**
+
+---
+
+### 6.5 Video Kelas
+
+* Video streaming (embed player)
+* Grouping by kelas
+* Progress tracking (opsional)
+* Fullscreen video
+
+🔒 **Premium only**
+
+---
+
+### 6.6 Admin Approval System
+
+(Admin via Web Panel)
+
+* Approve user
+* Set user ke Premium
+* Ban user
+
+---
+
+## 7. Admin Panel (Web – Internal)
+
+### 7.1 Fitur Admin
+
+* Login admin
+* User management
+* Content management
+* Upload video
+* Upload materi
+
+---
+
+## 8. Tech Stack (Recommended)
+
+### 8.1 Frontend (Mobile)
+
+* **Flutter**
+* State Management: **Riverpod / Bloc**
+* UI: Material 3
+* Video Player: `video_player`
+
+---
+
+### 8.2 Backend API
+
+* **Python FastAPI**
+* REST API
+* JWT Authentication
+* Role-based access control
+
+---
+
+### 8.3 Database
+
+* **PostgreSQL**
+
+Tables:
+
+* users
+* roles
+* materials
+* videos
+* categories
+* subscriptions
+
+---
+
+### 8.4 Storage
+
+* **Cloud Storage (S3-compatible / GCP / Firebase Storage)**
+* Video streaming via signed URL
+
+---
+
+### 8.5 Hosting
+
+* Backend: VPS / Cloud (Dockerized)
+* Database: Managed DB / VPS
+* CDN (optional for video)
+
+---
+
+## 9. API High Level Design
+
+### Auth API
+
+* POST `/auth/register`
+* POST `/auth/login`
+* GET `/auth/me`
+
+### User
+
+* GET `/users/me`
+* PATCH `/users/{id}/approve`
+
+### Content
+
+* GET `/materials`
+* GET `/videos`
+
+---
+
+## 10. Security
+
+* JWT Token
+* Password hashing (bcrypt)
+* Role validation middleware
+* Secure video URL
+
+---
+
+## 11. UI / UX Guidelines
+
+* Dark mode friendly
+* Modern minimal UI
+* Clear locked / unlocked indicator
+* Fast loading
+
+---
+
+## 12. Monetization (Future Ready)
+
+* Manual premium approval (Phase 1)
+* Subscription payment (Phase 2)
+* Promo code
+
+---
+
+## 13. Phase Development Plan
+
+### Phase 1 (MVP)
+
+* Auth
+* User role
+* Admin approval
+* Materi & video
+
+### Phase 2
+
+* Payment gateway
+* Progress tracking
+* Notification
+
+### Phase 3
+
+* iOS
+* Web app
+* Signal integration
+
+---
+
+## 14. Success Metrics
+
+* User registered
+* Premium conversion
+* Video watch time
+* Retention
+
+---
+
+## 15. Open Questions
+
+* Payment manual atau otomatis?
+* Video hosting internal atau third-party?
+* Admin panel custom atau CMS?
+
+---
+
+**End of PRD – TheTrader Android App**

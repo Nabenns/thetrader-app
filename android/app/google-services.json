@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "714219842116",
+    "project_id": "thetrader-6c6f3",
+    "storage_bucket": "thetrader-6c6f3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:714219842116:android:a93c8c18a86698a7896a11",
+        "android_client_info": {
+          "package_name": "com.example.thetrader"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsNxjeMFDdsnMVPyCiYfEj-PeiQNlhKLU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
